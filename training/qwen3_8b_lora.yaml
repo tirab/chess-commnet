@@ -1,0 +1,22 @@
+model: data/base_models/Qwen3-8B-4bit
+train: true
+data: data/sft_v2
+fine_tune_type: lora
+num_layers: -1
+batch_size: 1
+grad_accumulation_steps: 4
+grad_checkpoint: true
+max_seq_length: 1280
+mask_prompt: true
+iters: 350
+learning_rate: 3.0e-5
+steps_per_report: 10
+steps_per_eval: 50
+val_batches: 20
+save_every: 100
+clear_cache_threshold: 8
+adapter_path: data/adapters/chess-commnet-qwen3-8b-v2
+lora_parameters:
+  rank: 16
+  scale: 32.0
+  dropout: 0.05

@@ -1,0 +1,27 @@
+model: mlx-community/Qwen3.5-9B-MLX-4bit
+train: true
+data: data/sft_v7
+fine_tune_type: lora
+num_layers: 16
+batch_size: 1
+grad_accumulation_steps: 4
+grad_checkpoint: true
+max_seq_length: 1024
+mask_prompt: true
+iters: 550
+learning_rate: 4.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 35
+  warmup_init: 1.0e-6
+  arguments: [4.0e-5, 550, 4.0e-6]
+steps_per_report: 25
+steps_per_eval: 50
+val_batches: 24
+save_every: 50
+clear_cache_threshold: 4
+adapter_path: data/adapters/chess-commnet-qwen35-9b-v7
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.05

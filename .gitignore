@@ -1,0 +1,24 @@
+# Build outputs
+/target/
+
+# Local model weights & private/large datasets
+/models/
+/data/
+training/colab/*.zip
+*.gguf
+*.safetensors
+*.epub
+*.pdf
+*.djvu
+*.mobi
+*.pgn
+*.zip
+
+# Python / env
+__pycache__/
+*.pyc
+.venv/
+
+# OS / logs
+.DS_Store
+*.log
